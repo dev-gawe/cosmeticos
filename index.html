@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LÚMINA Botánica — Cosmética Natural &amp; Skincare</title>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --surface-alt: #f2ece3;
+      --text: #2a2421;
+      --muted: #6f655e;
+      --accent: #9c6644;
+      --accent-dark: #7f4f32;
+      --sage: #6b7d68;
+      --border: #e5ddd2;
+      --shadow: 0 10px 30px rgba(42, 36, 33, 0.07);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: min(1160px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Announcement bar */
+    .topbar {
+      background: var(--text);
+      color: #f6f1ea;
+      text-align: center;
+      font-size: 0.82rem;
+      padding: 0.5rem 1rem;
+      letter-spacing: 0.02em;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.95rem 0;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.14em;
+      font-weight: 700;
+    }
+
+    .brand-sub {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .cart-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--text);
+      color: #fff;
+      padding: 0.6rem 1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .cart-btn:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .cart-badge {
+      background: var(--accent);
+      color: #fff;
+      min-width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0 6px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 3.2rem 0 2.6rem;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #efe7dc 0%, #e5d8c8 100%);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 2.8rem;
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      align-items: center;
+      gap: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-dark);
+      background: rgba(255, 255, 255, 0.7);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 52ch;
+      margin-bottom: 1.6rem;
+      font-size: 1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.82rem 1.4rem;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.82rem 1.3rem;
+      border-radius: 10px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: #fff;
+    }
+
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-visual svg {
+      width: 100%;
+      max-width: 290px;
+      height: auto;
+      filter: drop-shadow(0 16px 24px rgba(42, 36, 33, 0.12));
+    }
+
+    /* Benefits */
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .benefit {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.25rem;
+    }
+
+    .benefit strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .benefit span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Catalog controls */
+    .catalog-section {
+      padding: 1rem 0 4rem;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .section-header h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.75rem;
+      font-weight: 600;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-pill {
+      padding: 0.48rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.88rem;
+      color: var(--muted);
+      transition: all 0.2s;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .filter-pill.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .search-sort {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .input {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .input:focus {
+      border-color: var(--accent);
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .card-media {
+      background: var(--surface-alt);
+      height: 215px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 1rem;
+    }
+
+    .card-media svg {
+      height: 155px;
+      width: auto;
+      transition: transform 0.25s ease;
+    }
+
+    .card:hover .card-media svg {
+      transform: scale(1.04);
+    }
+
+    .badge-tag {
+      position: absolute;
+      top: 0.8rem;
+      left: 0.8rem;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--text);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .card-body {
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0.5rem;
+    }
+
+    .card-cat {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--sage);
+      font-weight: 700;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .card-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--bg);
+      padding: 0.35rem 0.6rem;
+      border-radius: 8px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 0.4rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .price {
+      font-size: 1.12rem;
+      font-weight: 700;
+    }
+
+    .add-btn {
+      background: var(--text);
+      color: #fff;
+      padding: 0.55rem 0.95rem;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .add-btn:hover {
+      background: var(--accent);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem 1rem;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface-alt);
+      padding: 2.2rem 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    /* Cart Drawer */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 20, 18, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 40;
+    }
+
+    .overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(420px, 100%);
+      height: 100%;
+      background: var(--surface);
+      box-shadow: -10px 0 35px rgba(0, 0, 0, 0.14);
+      transform: translateX(100%);
+      transition: transform 0.28s ease;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 1.15rem 1.35rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-header h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.2rem;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: var(--muted);
+    }
+
+    .close-btn:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .shipping-bar {
+      padding: 0.75rem 1.35rem;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+
+    .progress-track {
+      height: 6px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.45rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--sage);
+      transition: width 0.25s ease;
+    }
+
+    .drawer-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 60px 1fr auto;
+      gap: 0.85rem;
+      align-items: center;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-thumb {
+      width: 60px;
+      height: 64px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+
+    .cart-thumb svg {
+      height: 48px;
+      width: auto;
+    }
+
+    .cart-item-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .cart-item-price {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .qty-controls button {
+      width: 26px;
+      height: 26px;
+      font-weight: 700;
+    }
+
+    .qty-controls button:hover {
+      background: var(--surface-alt);
+    }
+
+    .qty-controls span {
+      min-width: 26px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    .remove-btn {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-decoration: underline;
+    }
+
+    .remove-btn:hover {
+      color: #b44332;
+    }
+
+    .drawer-footer {
+      border-top: 1px solid var(--border);
+      padding: 1.15rem 1.35rem 1.35rem;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .summary-row.total {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Checkout Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: min(460px, 100%);
+      background: var(--surface);
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+      padding: 1.5rem;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .modal-header h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.3rem;
+    }
+
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .field input, .field select {
+      width: 100%;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: #fff;
+      padding: 0.7rem 1.15rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 70;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 820px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+        padding: 1.8rem;
+      }
+      .benefits {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    Envío gratis en compras desde $60 · Fórmulas veganas y dermatológicamente testeadas
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-name">LÚMINA</span>
+        <span class="brand-sub">Botánica &amp; Skincare</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#catalogo">Productos</a></li>
+        <li><a href="#beneficios">Filosofía</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+
+      <button class="cart-btn" id="openCartBtn" aria-label="Abrir carrito">
+        <span>Carrito</span>
+        <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <div>
+          <span class="hero-tag">Nueva colección botánica</span>
+          <h1>Cuidado diario limpio, efectivo y sin complicaciones.</h1>
+          <p>
+            Activos botánicos y ciencia dermatológica en fórmulas suaves para hidratar,
+            iluminar y equilibrar tu piel todos los días.
+          </p>
+          <div class="hero-actions">
+            <a href="#catalogo" class="btn-primary">Explorar productos</a>
+            <a href="#beneficios" class="btn-secondary">Por qué Lúmina</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <svg viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="130" cy="196" rx="95" ry="14" fill="#d7c8b4" />
+            <!-- Serum bottle -->
+            <rect x="64" y="74" width="66" height="114" rx="14" fill="#9c6644" />
+            <rect x="72" y="96" width="50" height="72" rx="6" fill="#faf7f2" />
+            <rect x="85" y="54" width="24" height="22" rx="4" fill="#2a2421" />
+            <path d="M97 26C92 26 89 30 89 35V54H105V35C105 30 102 26 97 26Z" fill="#4e433d" />
+            <circle cx="97" cy="124" r="10" fill="#d9b99b" />
+            <rect x="80" y="144" width="34" height="5" rx="2.5" fill="#2a2421" />
+            <rect x="85" y="153" width="24" height="4" rx="2" fill="#9c6644" />
+            <!-- Cream jar -->
+            <rect x="136" y="124" width="76" height="64" rx="14" fill="#f7f2eb" stroke="#d9cbb9" stroke-width="2" />
+            <rect x="134" y="106" width="80" height="22" rx="8" fill="#6b7d68" />
+            <rect x="150" y="142" width="48" height="28" rx="6" fill="#efe7dc" />
+            <rect x="158" y="151" width="32" height="4" rx="2" fill="#2a2421" />
+            <rect x="163" y="159" width="22" height="3" rx="1.5" fill="#6f655e" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="beneficios" class="benefits">
+      <div class="benefit">
+        <strong>100% Cruelty-Free &amp; Vegano</strong>
+        <span>Ingredientes de origen responsable sin parabenos ni fragancias sintéticas.</span>
+      </div>
+      <div class="benefit">
+        <strong>Activos Clínicos</strong>
+        <span>Niacinamida, ácido hialurónico, vitamina C estable y escualano vegetal.</span>
+      </div>
+      <div class="benefit">
+        <strong>Envío en 24–48 hs</strong>
+        <span>Empaque reciclable y envío gratuito superando los $60.</span>
+      </div>
+    </section>
+
+    <section id="catalogo" class="catalog-section">
+      <div class="section-header">
+        <div>
+          <h2>Catálogo de Productos</h2>
+          <p>Elegí tu rutina ideal y agregala directo al carrito.</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="filters" id="categoryFilters" role="tablist" aria-label="Filtrar por categoría">
+          <button class="filter-pill active" data-category="todos">Todos</button>
+          <button class="filter-pill" data-category="serums">Serums</button>
+          <button class="filter-pill" data-category="hidratantes">Hidratantes</button>
+          <button class="filter-pill" data-category="limpieza">Limpieza</button>
+          <button class="filter-pill" data-category="labios">Labios &amp; Brumas</button>
+        </div>
+
+        <div class="search-sort">
+          <input
+            type="search"
+            id="searchInput"
+            class="input"
+            placeholder="Buscar producto o activo..."
+            aria-label="Buscar producto"
+          />
+          <select id="sortSelect" class="input" aria-label="Ordenar productos">
+            <option value="featured">Destacados</option>
+            <option value="price-asc">Menor precio</option>
+            <option value="price-desc">Mayor precio</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+  </main>
+
+  <footer id="contacto">
+    <div class="container footer-inner">
+      <div>
+        <strong>LÚMINA Botánica</strong> · Tienda demo de cosmética en HTML, CSS y JS puro.
+      </div>
+      <div>hola@luminabotanica.demo · Lun a Vie 9 a 18 hs</div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="cartDrawer" aria-label="Carrito de compras">
+    <div class="drawer-header">
+      <h3>Tu Carrito</h3>
+      <button class="close-btn" id="closeCartBtn" aria-label="Cerrar carrito">&times;</button>
+    </div>
+
+    <div class="shipping-bar">
+      <div id="shippingText">Agregá $60 para obtener envío gratis.</div>
+      <div class="progress-track">
+        <div class="progress-fill" id="shippingProgress"></div>
+      </div>
+    </div>
+
+    <div class="drawer-items" id="cartItems"></div>
+
+    <div class="drawer-footer">
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span id="subtotalValue">$0.00</span>
+      </div>
+      <div class="summary-row">
+        <span>Envío</span>
+        <span id="shippingValue">$6.00</span>
+      </div>
+      <div class="summary-row total">
+        <span>Total</span>
+        <span id="totalValue">$0.00</span>
+      </div>
+      <button class="btn-primary" id="checkoutBtn">Finalizar compra</button>
+    </div>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="checkoutTitle">Completar pedido</h3>
+        <button class="close-btn" id="closeModalBtn" aria-label="Cerrar modal">&times;</button>
+      </div>
+      <form id="checkoutForm" class="form-grid">
+        <div class="field">
+          <label for="customerName">Nombre y apellido</label>
+          <input id="customerName" class="input" type="text" required placeholder="Camila Gómez" />
+        </div>
+        <div class="field">
+          <label for="customerEmail">Correo electrónico</label>
+          <input id="customerEmail" class="input" type="email" required placeholder="camila@correo.com" />
+        </div>
+        <div class="field">
+          <label for="customerAddress">Dirección de entrega</label>
+          <input id="customerAddress" class="input" type="text" required placeholder="Av. Libertador 1420" />
+        </div>
+        <div class="field">
+          <label for="paymentMethod">Método de pago (simulado)</label>
+          <select id="paymentMethod" class="input">
+            <option value="tarjeta">Tarjeta de crédito / débito</option>
+            <option value="transferencia">Transferencia bancaria</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary" id="confirmOrderBtn">Confirmar pedido</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const FREE_SHIPPING_THRESHOLD = 60;
+    const SHIPPING_COST = 6;
+
+    const PRODUCTS = [
+      {
+        id: "serum-vitc",
+        name: "Sérum Iluminador Vitamina C 15%",
+        category: "serums",
+        categoryLabel: "Serums",
+        badge: "Más vendido",
+        price: 34,
+        size: "30 ml",
+        ingredients: "Vitamina C + Ácido Ferúlico",
+        description: "Unifica el tono, aporta luminosidad inmediata y protege contra el estrés oxidativo.",
+        color: "#b76e43",
+        shape: "dropper"
+      },
+      {
+        id: "serum-hialuronico",
+        name: "Sérum Hidratante Ácido Hialurónico",
+        category: "serums",
+        categoryLabel: "Serums",
+        badge: "Piel sensible",
+        price: 29,
+        size: "30 ml",
+        ingredients: "Hialurónico Multi-Peso + B5",
+        description: "Hidratación profunda en varias capas sin sensación pegajosa para todo tipo de piel.",
+        color: "#6b7d68",
+        shape: "dropper"
+      },
+      {
+        id: "crema-ceramidas",
+        name: "Crema Reparadora con Ceramidas",
+        category: "hidratantes",
+        categoryLabel: "Hidratantes",
+        badge: "Top rutina",
+        price: 32,
+        size: "50 ml",
+        ingredients: "Ceramidas + Escualano",
+        description: "Refuerza la barrera cutánea y calma la resequedad con textura seda de rápida absorción.",
+        color: "#8c6d53",
+        shape: "jar"
+      },
+      {
+        id: "gel-agua",
+        name: "Gel Hidratante Niacinamida 5%",
+        category: "hidratantes",
+        categoryLabel: "Hidratantes",
+        badge: "Oil-free",
+        price: 27,
+        size: "50 ml",
+        ingredients: "Niacinamida + Té Verde",
+        description: "Hidrata de forma ligera equilibrando el brillo en pieles mixtas o con tendencia grasa.",
+        color: "#5f7a74",
+        shape: "jar"
+      },
+      {
+        id: "limpiador-avena",
+        name: "Gel Limpiador Suave de Avena",
+        category: "limpieza",
+        categoryLabel: "Limpieza",
+        badge: "Sin sulfatos",
+        price: 21,
+        size: "150 ml",
+        ingredients: "Avena Coloidal + Pantenol",
+        description: "Remueve impurezas y protector solar respetando el pH natural sin tirar la piel.",
+        color: "#9c7e62",
+        shape: "pump"
+      },
+      {
+        id: "aceite-desmaquillante",
+        name: "Aceite Limpiador de Rosa Mosqueta",
+        category: "limpieza",
+        categoryLabel: "Limpieza",
+        badge: "Doble limpieza",
+        price: 25,
+        size: "120 ml",
+        ingredients: "Rosa Mosqueta + Girasol",
+        description: "Emulsiona al contacto con el agua para disolver maquillaje resistente sin dejar residuos.",
+        color: "#a85c4c",
+        shape: "pump"
+      },
+      {
+        id: "bruma-rosas",
+        name: "Bruma Facial Tónica Agua de Rosas",
+        category: "labios",
+        categoryLabel: "Labios & Brumas",
+        badge: "Refrescante",
+        price: 19,
+        size: "100 ml",
+        ingredients: "Hidrolato de Rosa + Aloe",
+        description: "Calma y refresca la piel al instante antes del sérum o durante el día.",
+        color: "#b27c78",
+        shape: "mist"
+      },
+      {
+        id: "balsamo-karite",
+        name: "Bálsamo Labial Nutritivo Karité",
+        category: "labios",
+        categoryLabel: "Labios & Brumas",
+        badge: "Nuevo",
+        price: 14,
+        size: "15 ml",
+        ingredients: "Manteca de Karité + Vitamina E",
+        description: "Repara labios agrietados con un acabado satinado natural y cero pegajosidad.",
+        color: "#9c6644",
+        shape: "tube"
+      }
+    ];
+
+    const state = {
+      category: "todos",
+      search: "",
+      sort: "featured",
+      cart: JSON.parse(localStorage.getItem("lumina_cart") || "[]")
+    };
+
+    const productGrid = document.getElementById("productGrid");
+    const categoryFilters = document.getElementById("categoryFilters");
+    const searchInput = document.getElementById("searchInput");
+    const sortSelect = document.getElementById("sortSelect");
+
+    const cartCount = document.getElementById("cartCount");
+    const cartDrawer = document.getElementById("cartDrawer");
+    const overlay = document.getElementById("overlay");
+    const cartItemsEl = document.getElementById("cartItems");
+    const subtotalValue = document.getElementById("subtotalValue");
+    const shippingValue = document.getElementById("shippingValue");
+    const totalValue = document.getElementById("totalValue");
+    const shippingText = document.getElementById("shippingText");
+    const shippingProgress = document.getElementById("shippingProgress");
+    const checkoutBtn = document.getElementById("checkoutBtn");
+    const checkoutModal = document.getElementById("checkoutModal");
+    const checkoutForm = document.getElementById("checkoutForm");
+    const toast = document.getElementById("toast");
+
+    function formatMoney(value) {
+      return "$" + value.toFixed(2);
+    }
+
+    function getProductSvg(shape, color) {
+      switch (shape) {
+        case "dropper":
+          return `
+            <svg viewBox="0 0 120 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="33" y="48" width="54" height="90" rx="12" fill="${color}" />
+              <rect x="40" y="66" width="40" height="54" rx="5" fill="#faf7f2" />
+              <rect x="50" y="34" width="20" height="16" rx="3" fill="#2a2421" />
+              <path d="M60 12C56 12 53 15 53 19V34H67V19C67 15 64 12 60 12Z" fill="#4c433e" />
+              <circle cx="60" cy="87" r="7" fill="${color}" opacity="0.35" />
+              <rect x="47" y="102" width="26" height="4" rx="2" fill="#2a2421" />
+              <rect x="51" y="110" width="18" height="3" rx="1.5" fill="${color}" />
+            </svg>`;
+        case "jar":
+          return `
+            <svg viewBox="0 0 130 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="24" y="48" width="82" height="62" rx="14" fill="#ffffff" stroke="#ded3c4" stroke-width="2" />
+              <rect x="22" y="32" width="86" height="20" rx="7" fill="${color}" />
+              <rect x="38" y="66" width="54" height="28" rx="5" fill="#f3ede4" />
+              <rect x="46" y="75" width="38" height="4" rx="2" fill="#2a2421" />
+              <rect x="52" y="83" width="26" height="3" rx="1.5" fill="${color}" />
+            </svg>`;
+        case "pump":
+          return `
+            <svg viewBox="0 0 120 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="32" y="42" width="56" height="100" rx="14" fill="#ffffff" stroke="#ded3c4" stroke-width="2" />
+              <rect x="39" y="62" width="42" height="60" rx="6" fill="#f3ede4" />
+              <rect x="48" y="28" width="24" height="15" rx="3" fill="${color}" />
+              <rect x="56" y="16" width="8" height="13" fill="#2a2421" />
+              <path d="M52 16H78C80 16 82 18 82 20H52V16Z" fill="#2a2421" />
+              <circle cx="60" cy="84" r="8" fill="${color}" />
+              <rect x="47" y="100" width="26" height="4" rx="2" fill="#2a2421" />
+            </svg>`;
+        case "mist":
+          return `
+            <svg viewBox="0 0 120 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="35" y="45" width="50" height="96" rx="12" fill="${color}" opacity="0.88" />
+              <rect x="41" y="66" width="38" height="54" rx="5" fill="#faf7f2" />
+              <rect x="47" y="22" width="26" height="24" rx="5" fill="#2a2421" />
+              <circle cx="60" cy="86" r="7" fill="${color}" />
+              <rect x="48" y="100" width="24" height="4" rx="2" fill="#2a2421" />
+            </svg>`;
+        default:
+          return `
+            <svg viewBox="0 0 120 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M40 30H80L75 112H45L40 30Z" fill="#ffffff" stroke="#ded3c4" stroke-width="2" />
+              <rect x="44" y="112" width="32" height="22" rx="4" fill="${color}" />
+              <rect x="48" y="54" width="24" height="36" rx="4" fill="#f3ede4" />
+              <rect x="52" y="68" width="16" height="4" rx="2" fill="#2a2421" />
+            </svg>`;
+      }
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function saveCart() {
+      localStorage.setItem("lumina_cart", JSON.stringify(state.cart));
+    }
+
+    function getFilteredProducts() {
+      const q = state.search.trim().toLowerCase();
+      let list = PRODUCTS.filter((p) => {
+        const matchCat = state.category === "todos" || p.category === state.category;
+        const matchQuery =
+          !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.ingredients.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      if (state.sort === "price-asc") {
+        list = [...list].sort((a, b) => a.price - b.price);
+      } else if (state.sort === "price-desc") {
+        list = [...list].sort((a, b) => b.price - a.price);
+      }
+      return list;
+    }
+
+    function renderProducts() {
+      const items = getFilteredProducts();
+      if (!items.length) {
+        productGrid.innerHTML = `
+          <div class="empty-state">
+            No encontramos productos con ese filtro. Probá otra búsqueda o categoría.
+          </div>`;
+        return;
+      }
+
+      productGrid.innerHTML = items
+        .map(
+          (p) => `
+          <article class="card">
+            <div class="card-media">
+              <span class="badge-tag">${p.badge}</span>
+              ${getProductSvg(p.shape, p.color)}
+            </div>
+            <div class="card-body">
+              <span class="card-cat">${p.categoryLabel} · ${p.size}</span>
+              <h3 class="card-title">${p.name}</h3>
+              <p class="card-desc">${p.description}</p>
+              <div class="card-meta">Activos: ${p.ingredients}</div>
+              <div class="card-footer">
+                <span class="price">${formatMoney(p.price)}</span>
+                <button class="add-btn" data-add="${p.id}">Agregar</button>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    function renderCart() {
+      const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      cartCount.textContent = totalItems;
+
+      if (!state.cart.length) {
+        cartItemsEl.innerHTML = `
+          <p style="color: var(--muted); text-align: center; margin-top: 2rem;">
+            Tu carrito está vacío. Agregá algún producto para comenzar tu rutina.
+          </p>`;
+        subtotalValue.textContent = formatMoney(0);
+        shippingValue.textContent = formatMoney(0);
+        totalValue.textContent = formatMoney(0);
+        shippingText.textContent = `Agregá ${formatMoney(FREE_SHIPPING_THRESHOLD)} para obtener envío gratis.`;
+        shippingProgress.style.width = "0%";
+        checkoutBtn.disabled = true;
+        checkoutBtn.style.opacity = "0.55";
+        return;
+      }
+
+      checkoutBtn.disabled = false;
+      checkoutBtn.style.opacity = "1";
+
+      let subtotal = 0;
+      cartItemsEl.innerHTML = state.cart
+        .map((entry) => {
+          const product = PRODUCTS.find((p) => p.id === entry.id);
+          if (!product) return "";
+          subtotal += product.price * entry.qty;
+          return `
+            <div class="cart-item">
+              <div class="cart-thumb">${getProductSvg(product.shape, product.color)}</div>
+              <div>
+                <div class="cart-item-title">${product.name}</div>
+                <div class="cart-item-price">${formatMoney(product.price)} c/u</div>
+                <div class="qty-controls">
+                  <button data-qty="-1" data-id="${product.id}" aria-label="Restar cantidad">−</button>
+                  <span>${entry.qty}</span>
+                  <button data-qty="1" data-id="${product.id}" aria-label="Sumar cantidad">+</button>
+                </div>
+              </div>
+              <button class="remove-btn" data-remove="${product.id}">Quitar</button>
+            </div>
+          `;
+        })
+        .join("");
+
+      const freeShipping = subtotal >= FREE_SHIPPING_THRESHOLD;
+      const shipping = freeShipping ? 0 : SHIPPING_COST;
+      const total = subtotal + shipping;
+      const progress = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
+
+      shippingProgress.style.width = `${progress}%`;
+      shippingText.textContent = freeShipping
+        ? "¡Genial! Tenés envío gratis en este pedido."
+        : `Te faltan ${formatMoney(FREE_SHIPPING_THRESHOLD - subtotal)} para envío gratis.`;
+
+      subtotalValue.textContent = formatMoney(subtotal);
+      shippingValue.textContent = freeShipping ? "Gratis" : formatMoney(shipping);
+      totalValue.textContent = formatMoney(total);
+    }
+
+    function addToCart(productId) {
+      const existing = state.cart.find((item) => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ id: productId, qty: 1 });
+      }
+      saveCart();
+      renderCart();
+      const product = PRODUCTS.find((p) => p.id === productId);
+      showToast(`Agregado: ${product.name}`);
+    }
+
+    function updateQty(productId, delta) {
+      const index = state.cart.findIndex((item) => item.id === productId);
+      if (index === -1) return;
+      state.cart[index].qty += delta;
+      if (state.cart[index].qty <= 0) {
+        state.cart.splice(index, 1);
+      }
+      saveCart();
+      renderCart();
+    }
+
+    function openCart() {
+      cartDrawer.classList.add("open");
+      overlay.classList.add("open");
+    }
+
+    function closeCart() {
+      cartDrawer.classList.remove("open");
+      if (!checkoutModal.classList.contains("open")) {
+        overlay.classList.remove("open");
+      }
+    }
+
+    function openModal() {
+      checkoutModal.classList.add("open");
+      overlay.classList.add("open");
+    }
+
+    function closeModal() {
+      checkoutModal.classList.remove("open");
+      if (!cartDrawer.classList.contains("open")) {
+        overlay.classList.remove("open");
+      }
+    }
+
+    categoryFilters.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-category]");
+      if (!btn) return;
+      state.category = btn.dataset.category;
+      categoryFilters.querySelectorAll(".filter-pill").forEach((el) => el.classList.remove("active"));
+      btn.classList.add("active");
+      renderProducts();
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderProducts();
+    });
+
+    sortSelect.addEventListener("change", (e) => {
+      state.sort = e.target.value;
+      renderProducts();
+    });
+
+    productGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-add]");
+      if (!btn) return;
+      addToCart(btn.dataset.add);
+    });
+
+    cartItemsEl.addEventListener("click", (e) => {
+      const qtyBtn = e.target.closest("[data-qty]");
+      if (qtyBtn) {
+        updateQty(qtyBtn.dataset.id, Number(qtyBtn.dataset.qty));
+        return;
+      }
+      const removeBtn = e.target.closest("[data-remove]");
+      if (removeBtn) {
+        state.cart = state.cart.filter((item) => item.id !== removeBtn.dataset.remove);
+        saveCart();
+        renderCart();
+      }
+    });
+
+    document.getElementById("openCartBtn").addEventListener("click", openCart);
+    document.getElementById("closeCartBtn").addEventListener("click", closeCart);
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    overlay.addEventListener("click", () => {
+      closeCart();
+      closeModal();
+    });
+
+    checkoutBtn.addEventListener("click", () => {
+      if (!state.cart.length) return;
+      closeCart();
+      openModal();
+    });
+
+    checkoutForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("customerName").value.trim();
+      state.cart = [];
+      saveCart();
+      renderCart();
+      checkoutForm.reset();
+      closeModal();
+      showToast(`¡Gracias ${name}! Pedido confirmado (demo).`);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeCart();
+        closeModal();
+      }
+    });
+
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
